@@ -13,7 +13,7 @@ Python 3.9 or newer. No additional libraries are required.
 python3 auth_system.py vulnerable
 python3 auth_system.py secure
 ```
-Demo accounts (fictional): `alice / demo12345` and `admin / admin12345`.
+Demo accounts (fictional): `gabriel / demo12345` and `admin / admin12345`.
 
 ## Run comparison tests
 ```bash
