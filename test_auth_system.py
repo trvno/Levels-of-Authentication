@@ -8,7 +8,7 @@ class AuthTests(unittest.TestCase):
         self.strong = AuthSystem('secure')
         for app in (self.weak, self.strong):
             self.assertTrue(app.register('gabriel', 'demo12345', 'user'))
-            self.assertTrue(app.register('admin', 'admin12345', 'admin'))
+            self.assertTrue(app.register('frank', 'admin12345', 'admin'))
 
     def test_01_password_storage(self):
         self.assertEqual(self.weak.stored_password('gabriel'), 'demo12345')
@@ -34,12 +34,12 @@ class AuthTests(unittest.TestCase):
         self.assertTrue(self.strong.login('gabriel', 'demo12345')[0])
         self.assertIn('ADMIN ONLY', self.weak.read_admin_message('gabriel'))
         self.assertIn('Access denied', self.strong.read_admin_message('gabriel'))
-        self.assertTrue(self.strong.login('admin', 'admin12345')[0])
-        self.assertIn('ADMIN ONLY', self.strong.read_admin_message('admin'))
+        self.assertTrue(self.strong.login('frank', 'admin12345')[0])
+        self.assertIn('ADMIN ONLY', self.strong.read_admin_message('frank'))
 
     def test_06_password_policy(self):
-        self.assertTrue(self.weak.register('Frank', '123'))
-        self.assertFalse(self.strong.register('Frank', '123'))
+        self.assertTrue(self.weak.register('bob', '123'))
+        self.assertFalse(self.strong.register('bob', '123'))
 
 
 if __name__ == '__main__':
