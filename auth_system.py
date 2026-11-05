@@ -79,7 +79,8 @@ def main():
     mode = sys.argv[1]
     auth = AuthSystem(mode)
     auth.register('gabriel', 'demo12345', 'user')
-    auth.register('admin', 'admin12345', 'admin')
+    auth.register('bob', '123', 'user')
+    auth.register('frank', 'admin12345', 'admin')
     print(f'\n{mode.upper()} AUTHENTICATION DEMO (local only)')
     print('Demo accounts: gabriel/demo12345 (user), admin/admin12345 (admin)')
     print('1) Login  2) Inspect demo DB password field  3) Request admin report  4) Exit')
