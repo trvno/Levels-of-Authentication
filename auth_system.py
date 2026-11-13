@@ -37,23 +37,76 @@ class AuthSystem:
             return False
 
     def login(self, username, password):
+
+        # Block login if the secure account has reached the failed attempt limit.
         if self.mode == 'secure' and self.failures.get(username, 0) >= FAILED_LIMIT:
             return False, 'Account temporarily locked in this session.'
-        row = self.db.execute('SELECT password FROM users WHERE username = ?', (username,)).fetchone()
-        if not row:
-            ok = False
-        elif self.mode == 'vulnerable':
-            ok = row[0] == password
+
+        # VULNERABLE MODE
+        if self.mode == 'vulnerable':
+
+            # Insert user input directly into the SQL query.
+            # This intentionally creates a SQL injection vulnerability.
+            query = f"SELECT username FROM users WHERE username = '{username}' AND password = '{password}'"
+
+            # Execute the unsafe query and retrieve the first matching row.
+            row = self.db.execute(query).fetchone()
+
+            # If a matching row exists, authentication succeeds.
+            ok = row is not None
+
+        # SECURE MODE
         else:
-            try:
-                salt_hex, expected_hex = row[0].split('$', 1)
-                actual = hashlib.pbkdf2_hmac('sha256', password.encode(), bytes.fromhex(salt_hex), 200_000)
-                ok = hmac.compare_digest(actual, bytes.fromhex(expected_hex))
-            except (ValueError, TypeError):
+
+            # Use a parameterized query to prevent SQL injection.
+            row = self.db.execute(
+                'SELECT password FROM users WHERE username = ?',
+                (username,)
+            ).fetchone()
+
+            # Reject login if the username does not exist.
+            if not row:
                 ok = False
+            else:
+                try:
+                    # Separate the stored salt and password hash.
+                    salt_hex, expected_hex = row[0].split('$', 1)
+
+                    # Hash the submitted password using the stored salt.
+                    actual = hashlib.pbkdf2_hmac(
+                        'sha256',
+                        password.encode(),
+                        bytes.fromhex(salt_hex),
+                        200_000
+                    )
+
+                    # Compare the calculated hash with the stored hash.
+                    ok = hmac.compare_digest(
+                        actual,
+                        bytes.fromhex(expected_hex)
+                    )
+
+                except (ValueError, TypeError):
+                    ok = False
+
+        # Update the failed login counter in secure mode.
         if self.mode == 'secure':
             self.failures[username] = 0 if ok else self.failures.get(username, 0) + 1
-        self.current_user = username if ok else None
+
+        # Update the currently authenticated user.
+        # Set the authenticated user based on the login result.
+        if ok:
+            if self.mode == 'vulnerable':
+                # Use the actual username returned by the database.
+                self.current_user = row[0]
+            else:
+                # Use the verified username in secure mode.
+                self.current_user = username
+        else:
+            # Clear the authenticated user after a failed login.
+            self.current_user = None
+
+        # Return the authentication result.
         return ok, 'Login successful.' if ok else 'Invalid username or password.'
 
     def read_admin_message(self, username):
