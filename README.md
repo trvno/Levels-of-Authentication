@@ -33,7 +33,12 @@ in Ubuntu 22.04.5 LTS virtual machines running in VMware Fusion.
 python3 auth_system.py vulnerable
 python3 auth_system.py secure
 ```
-Demo accounts (fictional): `gabriel / demo12345` and `admin / admin12345`.
+### Demo Accounts (Fictional)
+
+| Username | Password | Role |
+|---|---|---|
+| gabriel | demo12345 | User |
+| frank | admin12345 | Administrator |
 
 ## Run Comparison Tests
 ```bash
