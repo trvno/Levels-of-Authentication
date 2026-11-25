@@ -16,6 +16,18 @@ Python 3.9 or newer. No additional libraries are required.
 The project was developed and tested using Python and SQLite
 in Ubuntu 22.04.5 LTS virtual machines running in VMware Fusion.
 
+## Project Structure
+
+| File | Description |
+|---|---|
+| `auth_system.py` | Main authentication system with vulnerable and secure modes. |
+| `test_auth_system.py` | Original authentication and security tests. |
+| `brute_force_test.py` | Brute-force password guessing experiment. |
+| `test_brute_force.py` | Automated tests for brute-force behavior. |
+| `sql_injection_test.py` | SQL injection experiment. |
+| `test_sql_injection.py` | Automated tests for SQL injection behavior. |
+| `README.md` | Project overview, execution instructions, and limitations. |
+
 ## Running the Application
 ```bash
 python3 auth_system.py vulnerable
@@ -64,17 +76,19 @@ The experiment compares both authentication modes using the same fictional accou
 - Vulnerable mode intentionally inserts user input directly into the login query to demonstrate SQL injection.
 - Automated tests verify password storage, valid and invalid login, failed attempt limits, role authorization, password policy, brute-force behavior, and SQL injection behavior.
 
-## Project Structure
+## Results Summary
 
-| File | Description |
-|---|---|
-| `auth_system.py` | Main authentication system with vulnerable and secure modes. |
-| `test_auth_system.py` | Original authentication and security tests. |
-| `brute_force_test.py` | Brute-force password guessing experiment. |
-| `test_brute_force.py` | Automated tests for brute-force behavior. |
-| `sql_injection_test.py` | SQL injection experiment. |
-| `test_sql_injection.py` | Automated tests for SQL injection behavior. |
-| `README.md` | Project overview, execution instructions, and limitations. |
+| Security Mechanism | Vulnerable Mode | Secure Mode |
+|---|---|---|
+| Password storage | Plaintext | Salted PBKDF2-HMAC-SHA256 |
+| Minimum password length | Not enforced | 8 characters |
+| Failed login limit | None | 3 failed attempts |
+| Unauthorized admin access | Allowed | Denied |
+| Brute-force experiment | Successful | Blocked |
+| SQL injection experiment | Successful | Blocked |
+| Valid login | Successful | Successful |
+
+All 10 automated tests passed after integrating both attack experiments into the main branch.
 
 ## Limitations
 - Uses an in-memory SQLite database; accounts reset every launch.
