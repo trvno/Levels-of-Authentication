@@ -1,7 +1,10 @@
 
-# Levels of Authentication — Learning Project
+# Levels of Authentication — Computer Security Final Project
 
 Team: Gabriel Trevino and Francisco Lopez
+Course: CS 5352 - Computer Security
+University: University of Texas at El Paso
+Semester: Fall 2026
 
 ## Purpose
 Compare a deliberately vulnerable login program with a version that uses basic protections from our Computer Security class. This project demonstrates brute-force password guessing and SQL injection attacks to evaluate the effectiveness of different authentication security mechanisms. This is an **offline demonstration only**, not a production login system.
@@ -9,7 +12,11 @@ Compare a deliberately vulnerable login program with a version that uses basic p
 ## Requirements
 Python 3.9 or newer. No additional libraries are required.
 
-## Start (VS Code terminal)
+## Testing Environment
+The project was developed and tested using Python and SQLite
+in Ubuntu 22.04.5 LTS virtual machines running in VMware Fusion.
+
+## Running the Application
 ```bash
 python3 auth_system.py vulnerable
 python3 auth_system.py secure
@@ -56,6 +63,18 @@ The experiment compares both authentication modes using the same fictional accou
 - Secure mode uses parameterized SQL queries to treat user input as data rather than executable SQL code.
 - Vulnerable mode intentionally inserts user input directly into the login query to demonstrate SQL injection.
 - Automated tests verify password storage, valid and invalid login, failed attempt limits, role authorization, password policy, brute-force behavior, and SQL injection behavior.
+
+## Project Structure
+
+| File | Description |
+|---|---|
+| `auth_system.py` | Main authentication system with vulnerable and secure modes. |
+| `test_auth_system.py` | Original authentication and security tests. |
+| `brute_force_test.py` | Brute-force password guessing experiment. |
+| `test_brute_force.py` | Automated tests for brute-force behavior. |
+| `sql_injection_test.py` | SQL injection experiment. |
+| `test_sql_injection.py` | Automated tests for SQL injection behavior. |
+| `README.md` | Project overview, execution instructions, and limitations. |
 
 ## Limitations
 - Uses an in-memory SQLite database; accounts reset every launch.
